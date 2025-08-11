@@ -1,0 +1,2 @@
+# Benchmarking-GenAI-Models-GANs-VAEs-and-Diffusion-Models
+This project aims to provide hands-on experience with three major classes of generative models — Generative Adversarial Networks , Variational Autoencoders , and Diffusion Models. Students will implement simplified versions of each model, train them on image datasets  and compare their generated samples, training dynamics, and evaluation metrics.
