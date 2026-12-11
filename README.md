@@ -1,131 +1,50 @@
-This project aims to provide hands-on experience with three major classes of generative models — Generative Adversarial Networks (GANs), Variational Autoencoders (VAEs), and Diffusion Models. Students will implement simplified versions of each model, train them on image datasets (e.g., MNIST, CIFAR-10, CelebA), and compare their generated samples, training dynamics, and evaluation metrics.
+# Generative Model Benchmarking — VAE, GAN and Diffusion
 
-The goal is not to beat SOTA but to understand the mechanisms behind each approach, gain intuition for their strengths and limitations, and benchmark their performance in a consistent setting.
+A notebook-based study of image generation paradigms, emphasizing MNIST experiments, training dynamics and evaluation. The repository contains executable VAE and diffusion training code plus a GAN visualization notebook that expects external training artifacts.
 
-Goals
+## Architecture
 
-Implement foundational versions of VAE, GAN, and Denoising Diffusion Probabilistic Models (DDPM).
+```mermaid
+flowchart TD
+ A[MNIST images] --> B[VAE encoder]
+ B --> C[Latent mean and log variance]
+ C --> D[Reparameterization]
+ D --> E[VAE decoder]
+ E --> F[Reconstruction and ELBO]
+ A --> G[Forward diffusion]
+ G --> H[Time conditioned U-Net]
+ H --> I[Noise prediction MSE]
+ I --> J[Reverse diffusion sampling]
+ K[External GAN logs and images] --> L[GAN visualization notebook]
+ F --> M[Experimental plots]
+ J --> M
+ L --> M
+```
 
-Compare their ability to model image data from simple to moderately complex datasets.
+| Model | Actual repository implementation |
+| --- | --- |
+| VAE | Fully connected 784–5000–latent encoder, symmetric decoder, ELBO objective; latent sizes 50 and 500 |
+| Diffusion | Simple U-Net, sinusoidal time embeddings, cosine beta schedule, noise MSE, iterative reverse sampling |
+| GAN | Reads generator/discriminator loss CSVs, FID logs and generated sample images; training implementation not established here |
 
-Study training behaviors: convergence, stability, sample quality.
+## Experiments
 
-Evaluate outputs using perceptual and statistical metrics.
+The VAE notebook contains runs configured for 100 and 1,000 epochs, batch size 128. The diffusion notebook selects MNIST, 30 epochs and batch size 64, with a Gaussian diffusion class defaulting to 200 timesteps. Configuration values are not proof of completed runs.
 
-Models to Implement
+The diffusion notebook includes FID and Inception Score evaluation code; the GAN notebook expects external outputs. A fair cross-model benchmark requires consistent data splits, sample counts, image preprocessing and hardware conditions.
 
-VAE (Kingma & Welling)
+## Repository map
 
-Encoder + decoder architecture
+- benchmark_MNIST_Variational_Autoencoder.ipynb — VAE training, latent analysis and reconstruction.
+- benchmark_genai_diffusion.ipynb — diffusion training, sampling and evaluation.
+- benchmark_gan.ipynb — visualization of GAN outputs and metrics.
 
-Latent sampling with reparameterization
+## Reproduction
 
-Gaussian likelihood and KL-divergence loss
+Use a Python environment with Jupyter, PyTorch, torchvision, NumPy, matplotlib, pandas, scikit-learn, Pillow and optional torchmetrics image dependencies. Open notebooks individually, inspect configuration and output paths, and run cells in sequence. GPU acceleration is recommended for training. GAN artifacts must be supplied separately.
 
-GAN (Goodfellow et al.)
+## Limitations
 
-Simple DCGAN architecture
+No common validated benchmark score or completed GAN training pipeline is established by the inspected files. MNIST is a limited image domain; Inception-based metrics require careful interpretation for grayscale digits. Training and metric computation were not rerun during this update.
 
-Generator vs Discriminator adversarial training
-
-Use non-saturating loss for stability
-
-DDPM (Ho et al., 2020)
-
-Forward noising process (q)
-
-Reverse denoising process (pθ)
-
-Start with basic U-Net-based denoising model
-
-Use fixed variance schedule for simplicity
-
-Datasets
-
-MNIST
-
-Handwritten digits, grayscale 28×28
-
-Good for fast experimentation
-
-CIFAR-10
-
-10 object classes, RGB 32×32
-
-More colorful, diverse scenes
-
-CelebA (Optional/Advanced)
-
-Human face images, 64×64 or 128×128
-
-For testing on structured data
-
-Technologies
-
-Framework: PyTorch (strongly preferred for modularity)
-
-Architectures:
-
-VAE: MLP or CNN-based encoder/decoder
-
-GAN: DCGAN-style generator/discriminator
-
-DDPM: Simple U-Net with cosine or linear noise schedule
-
-Tools:
-
-matplotlib, seaborn for visualizations
-
-torchvision.utils.make_grid() for grid image outputs
-
-Evaluation Metrics
-
-Inception Score (IS): For diversity and realism (on CIFAR-10)
-
-Fréchet Inception Distance (FID): Distance between generated and real distribution
-
-ELBO (for VAE): Evidence Lower Bound
-
-Sample Diversity: Number of unique samples generated
-
-Qualitative Analysis: Visual side-by-side comparisons
-
-Deliverables
-
-Three implemented models in vae.py, gan.py, and diffusion.py
-
-Dataset-specific training scripts: train_mnist.py, train_cifar.py, etc.
-
-Output folders:
-
-Checkpoints
-
-Sample images from each model
-
-Evaluation plots (loss curves, FID score over epochs)
-
-A comparison notebook (benchmark.ipynb) with:
-
-Training logs
-
-Generated image grids
-
-Evaluation summary table
-
-README with:
-
-Environment setup
-
-Instructions for training and benchmarking
-
-Notes on hyperparameters and model differences
-
-Learning Outcomes
-
-Gain working knowledge of three generative modeling paradigms.
-
-Understand the differences between latent variable models (VAEs), adversarial training (GANs), and iterative refinement (Diffusion Models).
-
-Develop practical skills in evaluating image generation quality.
-
-Learn how to design and run experiments fairly across models and datasets.
+See [LICENSE](LICENSE).
