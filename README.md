@@ -2,6 +2,19 @@
 
 A notebook-based study of image generation paradigms, emphasizing MNIST experiments, training dynamics and evaluation. The repository contains executable VAE and diffusion training code plus a GAN visualization notebook that expects external training artifacts.
 
+## A fair comparison
+
+| Question | Evidence to inspect | Main confounder |
+|---|---|---|
+| Can the VAE reconstruct a digit? | Input and reconstruction pairs | Reconstruction uses an observed input |
+| Can diffusion generate a digit? | Samples from the reverse process | Sampling steps affect runtime |
+| Is GAN training stable? | Generator and discriminator curves alongside sample grids | A low loss alone cannot rule out mode collapse |
+
+```bash
+python -m pip install jupyterlab torch torchvision numpy pandas matplotlib scikit-learn pillow tabulate
+jupyter lab
+```
+
 ## Architecture
 
 ```mermaid
@@ -48,3 +61,5 @@ Use a Python environment with Jupyter, PyTorch, torchvision, NumPy, matplotlib, 
 No common validated benchmark score or completed GAN training pipeline is established by the inspected files. MNIST is a limited image domain; Inception-based metrics require careful interpretation for grayscale digits. Training and metric computation were not rerun during this update.
 
 See [LICENSE](LICENSE).
+
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
